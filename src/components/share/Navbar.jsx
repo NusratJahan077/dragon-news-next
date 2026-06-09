@@ -20,8 +20,10 @@ const Navbar = ({}) => {
       {/* Right Side */}
       <div className="navbar-end flex items-center gap-4  pt-7">
         <FaUserCircle className="text-3xl" />
+
         <button className="btn w-[140px] bg-gray-800   text-white">
-         <Link  href={'/login'}> Login</Link> 
+       
+         <Link href= {"/login"}> Login </Link>
         </button>
       </div>
     </div>
