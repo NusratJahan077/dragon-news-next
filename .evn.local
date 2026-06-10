@@ -1,0 +1,3 @@
+BETTER_AUTH_SECRET=TJYvRBgo3G0oPqjVVmdlLfg3gQKL9VbG
+BETTER_AUTH_URL=http://localhost:3000 # Base URL of your app
+MONGO_URI=mongodb+srv://dragon-news:dragon-news@cluster0.wndnvvv.mongodb.net/?appName=Cluster0

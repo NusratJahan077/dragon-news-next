@@ -1,5 +1,6 @@
 "use client";
 
+import { authClient } from "@/lib/auth-client";
 import React from "react";
 import { useForm } from "react-hook-form";
 
@@ -10,8 +11,23 @@ const RegisterPage = () => {
     formState: { errors },
   } = useForm();
 
-  const handleRegisterFunction = (data) => {
+  const handleRegisterFunction = async (data) => {
     console.log(data);
+    console.log(data ,"data");
+    const {email ,name , photo ,password} =data ;
+
+
+    const {data: res ,error} =await authClient.signUp.email(
+      {
+    name: name,
+    email: email ,
+    password: password ,
+    image: photo ,
+    callbackURL: "/",
+    });
+
+ console.log(res ,error) ;
+   
   };
 
   return (
@@ -45,12 +61,12 @@ const RegisterPage = () => {
 
           {/* Photo URL */}
           <div>
-            <label className="font-semibold text-lg">Photo URL</label>
+            <label className="font-semibold text-lg"> photo</label>
             <input
               type="text"
               className="input bg-[#e2e2e2] w-full mt-1"
               placeholder="Enter photo URL"
-              {...register("photoUrl")}
+              {...register("photo")}
             />
           </div>
 
